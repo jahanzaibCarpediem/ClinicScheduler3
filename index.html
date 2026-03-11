@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Back2School Clinic Scheduler – User Journey Flow</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", sans-serif;
+        margin: 0;
+        padding: 50px 20px;
+        color: #2d2d2d;
+        background-color: #f7f9fc;
+        background-image: radial-gradient(
+          circle at 1px 1px,
+          rgba(0, 0, 0, 0.04) 1px,
+          transparent 0
+        );
+        background-size: 28px 28px;
+      }
+
+      h1 {
+        font-weight: 600;
+        margin-bottom: 10px;
+        max-width: 900px;
+      }
+      .subtitle {
+        color: #6b7280;
+        margin-bottom: 50px;
+        max-width: 900px;
+      }
+      .section {
+        margin-bottom: 100px;
+      }
+      h2 {
+        margin-bottom: 25px;
+        font-weight: 600;
+      }
+
+      /* Scrollbar Container */
+      .flow {
+        display: flex;
+        flex-wrap: nowrap;
+        align-items: center;
+        gap: 22px;
+        margin-bottom: 30px;
+        overflow-x: auto;
+        padding: 40px 10px;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      /* Custom Scrollbar Styling */
+      .flow::-webkit-scrollbar {
+        height: 8px;
+      }
+      .flow::-webkit-scrollbar-track {
+        background: #e5e7eb;
+        border-radius: 10px;
+      }
+      .flow::-webkit-scrollbar-thumb {
+        background: #9ca3af;
+        border-radius: 10px;
+      }
+
+      .card {
+        flex: 0 0 auto;
+        width: 170px;
+        height: 200px;
+        background: white;
+        border-radius: 14px;
+        padding: 14px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        font-size: 13px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        transition: all 0.25s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+      }
+      .card span {
+        font-size: 30px;
+        margin-bottom: 10px;
+      }
+      .arrow {
+        flex: 0 0 auto;
+        font-size: 22px;
+        color: #9ca3af;
+      }
+
+      .decision {
+        flex: 0 0 auto;
+        width: 110px;
+        height: 110px;
+        background: white;
+        transform: rotate(45deg);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        box-shadow: 0 6px 14px rgba(0, 0, 0, 0.06);
+        border-radius: 8px;
+        margin: 0 20px;
+        border: 2px solid #e5e7eb;
+      }
+
+      .decision div {
+        transform: rotate(-45deg);
+        font-size: 11px;
+        font-weight: 600;
+        text-align: center;
+        width: 80px;
+        line-height: 1.2;
+      }
+
+      .parent {
+        border-top: 5px solid #34c759;
+      }
+      .admin {
+        border-top: 5px solid #ff9500;
+      }
+      .staff {
+        border-top: 5px solid #3b82f6;
+      }
+      .lead {
+        border-top: 5px solid #8b5cf6;
+      }
+
+      .legend {
+        position: fixed;
+        top: 25px;
+        right: 25px;
+        background: white;
+        padding: 18px;
+        border-radius: 12px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+        font-size: 13px;
+        z-index: 100;
+      }
+
+      .legend strong {
+        display: block;
+        margin-bottom: 8px;
+      }
+      .legend div {
+        margin-bottom: 6px;
+        display: flex;
+        align-items: center;
+      }
+      .legend span {
+        display: inline-block;
+        width: 12px;
+        height: 12px;
+        border-radius: 3px;
+        margin-right: 8px;
+      }
+
+      .notes {
+        background: #ffffff;
+        border-left: 4px solid #d1d5db;
+        border-radius: 8px;
+        padding: 20px;
+        max-width: 900px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        font-size: 14px;
+        line-height: 1.6;
+      }
+
+      .notes strong {
+        display: block;
+        margin-bottom: 10px;
+        color: #111827;
+      }
+
+      @media (max-width: 1024px) {
+        .legend {
+          position: relative;
+          top: 0;
+          right: 0;
+          margin-bottom: 40px;
+          display: inline-block;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>🏥 Back2School Clinic Scheduler – Screen Flow</h1>
+    <div class="subtitle">
+      Visual user journey for all roles. Scroll horizontally → to view the full
+      progression.
+    </div>
+
+    <div class="legend">
+      <strong>Role Legend</strong>
+      <div><span style="background: #34c759"></span>Parent / Guardian</div>
+      <div><span style="background: #ff9500"></span>Clinic Administrator</div>
+      <div><span style="background: #3b82f6"></span>Clinic Intake Staff</div>
+      <div><span style="background: #8b5cf6"></span>Operations Leadership</div>
+    </div>
+
+    <div class="section">
+      <h2>👨‍👩‍👧 Parent / Guardian Journey</h2>
+      <div class="flow">
+        <div class="card parent"><span>❓</span>Eligibility Question</div>
+        <div class="arrow">→</div>
+        <div class="decision"><div>Eligible?</div></div>
+        <div class="arrow">→</div>
+        <div class="card parent"><span>📝</span>Account Creation</div>
+        <div class="arrow">→</div>
+        <div class="card parent"><span>📱</span>SMS Verification</div>
+        <div class="arrow">→</div>
+        <div class="card parent"><span>☑️</span>Consent & Fee Notice</div>
+        <div class="arrow">→</div>
+        <div class="card parent"><span>👶</span>Add Child Profile</div>
+        <div class="arrow">→</div>
+        <div class="card parent"><span>💳</span>Insurance Question</div>
+        <div class="arrow">→</div>
+        <div class="decision"><div>Private Insurance?</div></div>
+        <div class="arrow">→</div>
+        <div class="card parent"><span>🏥</span>Select Provider</div>
+        <div class="arrow">→</div>
+        <div class="card parent"><span>📋</span>Qualifying Questions</div>
+        <div class="arrow">→</div>
+        <div class="card parent"><span>🏫</span>School Info</div>
+        <div class="arrow">→</div>
+        <div class="card parent"><span>❤️</span>Health Info</div>
+        <div class="arrow">→</div>
+        <div class="card parent"><span>📍</span>Select Location</div>
+        <div class="arrow">→</div>
+        <div class="card parent"><span>⏰</span>Select Time Slot</div>
+        <div class="arrow">→</div>
+        <div class="card parent"><span>💳</span>Pay $10 Fee</div>
+        <div class="arrow">→</div>
+        <div class="card parent"><span>✅</span>Confirmation</div>
+        <div class="arrow">→</div>
+        <div class="card parent"><span>📧</span>Email/SMS Reminder</div>
+        <div class="arrow">→</div>
+        <div class="card parent"><span>📅</span>Manage Appointment</div>
+        <div class="arrow">→</div>
+        <div class="card parent"><span>📲</span>QR Check-In</div>
+      </div>
+      <div class="notes">
+        <strong>Key Decision Points</strong>
+        • <b>Eligibility screening:</b> Ensures families only continue if
+        services may be needed.<br />
+        • <b>Private insurance selection:</b> Blocks scheduling since services
+        are only for Medicaid/uninsured families.<br />
+        • <b>Qualifying questions:</b> Automatically determine the medical
+        service required (immunization, physical, or both).<br />
+        • <b>Capacity control:</b> Appointment time slots are limited to four
+        fixed times.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🛠 Clinic Administrator Journey</h2>
+      <div class="flow">
+        <div class="card admin"><span>🔐</span>Admin Login</div>
+        <div class="arrow">→</div>
+        <div class="card admin"><span>📍</span>Manage Locations</div>
+        <div class="arrow">→</div>
+        <div class="card admin"><span>📅</span>Create Clinic Event</div>
+        <div class="arrow">→</div>
+        <div class="card admin"><span>👥</span>Set Slot Capacity</div>
+        <div class="arrow">→</div>
+        <div class="card admin"><span>📄</span>Copy Previous Setup</div>
+        <div class="arrow">→</div>
+        <div class="card admin"><span>⚡</span>Enable Same-Day Override</div>
+        <div class="arrow">→</div>
+        <div class="card admin"><span>📊</span>Monitor Bookings</div>
+        <div class="arrow">→</div>
+        <div class="card admin"><span>⚠️</span>Duplicate Override</div>
+        <div class="arrow">→</div>
+        <div class="card admin"><span>📈</span>Generate Reports</div>
+        <div class="arrow">→</div>
+        <div class="card admin"><span>⬇️</span>Export Data</div>
+      </div>
+      <div class="notes">
+        <strong>Key Decision Points</strong>
+        • <b>Clinic Setup:</b> Administrators configure locations, dates, and
+        capacity before registration opens.<br />
+        • <b>Same-day scheduling:</b> Can only be enabled for **School Physical
+        Only** appointments.<br />
+        • <b>Operational Overrides:</b> Admin may override duplicate
+        registrations when necessary.<br />
+        • <b>Monitoring:</b> Real-time dashboards help monitor appointment
+        utilization and clinic demand.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>🩺 Clinic Intake Staff Journey</h2>
+      <div class="flow">
+        <div class="card staff"><span>🔐</span>Staff Login</div>
+        <div class="arrow">→</div>
+        <div class="card staff"><span>🔎</span>Search Appointment</div>
+        <div class="arrow">→</div>
+        <div class="card staff"><span>✔️</span>Verify Appointment</div>
+        <div class="arrow">→</div>
+        <div class="card staff"><span>📍</span>Check-In Patient</div>
+        <div class="arrow">→</div>
+        <div class="card staff"><span>🩺</span>Update Service Stage</div>
+        <div class="arrow">→</div>
+        <div class="card staff"><span>⚠️</span>Handle Exceptions</div>
+      </div>
+      <div class="notes">
+        <strong>Key Decision Points</strong>
+        • <b>Verification:</b> Staff must verify the patient has a valid
+        appointment at the correct location.<br />
+        • <b>Fast Check-In:</b> QR code or confirmation number is used to
+        minimize wait times.<br />
+        • <b>Service Tracking:</b> Service stage updates allow tracking of
+        patient progress through the clinic.<br />
+        • <b>Exception Handling:</b> Late arrivals or missing documentation are
+        logged for reporting.
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>📊 Operations Leadership Journey</h2>
+      <div class="flow">
+        <div class="card lead"><span>🔐</span>Leadership Login</div>
+        <div class="arrow">→</div>
+        <div class="card lead"><span>📊</span>View Dashboard</div>
+        <div class="arrow">→</div>
+        <div class="card lead"><span>📈</span>Analyze Reports</div>
+        <div class="arrow">→</div>
+        <div class="card lead"><span>⬇️</span>Export Strategic Data</div>
+      </div>
+      <div class="notes">
+        <strong>Key Decision Points</strong>
+        • <b>Capacity Monitoring:</b> Leadership monitors real-time registration
+        volume and utilization.<br />
+        • <b>Grant Compliance:</b> Demographic and insurance reports support
+        funding requirements.<br />
+        • <b>Strategic Planning:</b> Long-term exports help analyze trends to
+        plan future clinic events.
+      </div>
+    </div>
+  </body>
+</html>
